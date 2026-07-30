@@ -1,0 +1,125 @@
+@model LibraryManagement.Models.Publication
+
+@{
+    string currentType = Model.Type.ToString();
+    ViewData["Title"] = currentType + " Details";
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-dark text-white">
+
+                    <h4 class="mb-0">
+                        @currentType Details
+                    </h4>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <dl class="row">
+
+
+                        <dt class="col-sm-4">
+                            ID
+                        </dt>
+
+                        <dd class="col-sm-8">
+                            @Model.Id
+                        </dd>
+
+
+                        <dt class="col-sm-4">
+                            Title
+                        </dt>
+
+                        <dd class="col-sm-8">
+                            @Model.Title
+                        </dd>
+
+
+                        <dt class="col-sm-4">
+                            Publisher
+                        </dt>
+
+                        <dd class="col-sm-8">
+                            @Model.Publisher
+                        </dd>
+
+
+                        <dt class="col-sm-4">
+                            Published Date
+                        </dt>
+
+                        <dd class="col-sm-8">
+                            @Model.PublishedDate.ToString("dd MMMM yyyy")
+                        </dd>
+
+
+                        <dt class="col-sm-4">
+                            Type
+                        </dt>
+
+                        <dd class="col-sm-8">
+
+                            <span class="badge bg-secondary">
+                                @Model.Type
+                            </span>
+
+                        </dd>
+
+
+                        <dt class="col-sm-4">
+                            Availability
+                        </dt>
+
+                        <dd class="col-sm-8">
+
+                            @if (Model.IsAvailable)
+                            {
+                                <span class="badge bg-success">
+                                    Available
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">
+                                    Checked Out
+                                </span>
+                            }
+
+                        </dd>
+
+
+                    </dl>
+
+                </div>
+
+
+                <div class="card-footer">
+
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                        Edit
+                    </a>
+
+
+                    <a asp-action="Index" asp-route-type="@currentType" class="btn btn-secondary">
+                        Back to @currentType
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,83 @@
+@model LibraryManagement.Models.Librarian
+
+@{
+    ViewData["Title"] = "Add Librarian";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">Add New Librarian</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <form asp-action="Create" method="post">
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3">
+                        </div>
+
+                        <!-- Name -->
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label">
+                            </label>
+
+                            <input asp-for="Name" class="form-control" placeholder="Enter librarian name" />
+
+                            <span asp-validation-for="Name" class="text-danger">
+                            </span>
+                        </div>
+
+                        <!-- Age -->
+                        <div class="mb-3">
+                            <label asp-for="Age" class="form-label">
+                            </label>
+
+                            <input asp-for="Age" type="number" class="form-control" placeholder="Enter age" />
+
+                            <span asp-validation-for="Age" class="text-danger">
+                            </span>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="mb-3">
+                            <label asp-for="Phone" class="form-label">
+                            </label>
+
+                            <input asp-for="Phone" class="form-control" placeholder="Enter phone number" />
+
+                            <span asp-validation-for="Phone" class="text-danger">
+                            </span>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex gap-2">
+
+                            <button type="submit" class="btn btn-primary">
+                                Add Librarian
+                            </button>
+
+                            <a asp-action="Index" class="btn btn-secondary">
+                                Cancel
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

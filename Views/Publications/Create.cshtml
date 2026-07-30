@@ -1,0 +1,126 @@
+@model LibraryManagement.Models.Publication
+
+@{
+    string currentType = Model.Type.ToString();
+    ViewData["Title"] = "Add New " + currentType;
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7 col-lg-6">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-dark text-white">
+
+                    <h4 class="mb-0">
+                        Add New @currentType
+                    </h4>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <form asp-action="Create" method="post">
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3">
+                        </div>
+
+
+                        <!-- IMPORTANT -->
+                        <!-- Keeps Newspaper / Magazine type -->
+                        <input type="hidden" asp-for="Type" />
+
+
+                        <!-- Title -->
+                        <div class="mb-3">
+
+                            <label asp-for="Title" class="form-label">
+                            </label>
+
+                            <input asp-for="Title" class="form-control"
+                                   placeholder="Enter @currentType.ToLower() title" />
+
+                            <span asp-validation-for="Title" class="text-danger">
+                            </span>
+
+                        </div>
+
+
+                        <!-- Publisher -->
+                        <div class="mb-3">
+
+                            <label asp-for="Publisher" class="form-label">
+                            </label>
+
+                            <input asp-for="Publisher" class="form-control" placeholder="Enter publisher name" />
+
+                            <span asp-validation-for="Publisher" class="text-danger">
+                            </span>
+
+                        </div>
+
+
+                        <!-- Published Date -->
+                        <div class="mb-3">
+
+                            <label asp-for="PublishedDate" class="form-label">
+                            </label>
+
+                            <input asp-for="PublishedDate" type="date" class="form-control" />
+
+                            <span asp-validation-for="PublishedDate" class="text-danger">
+                            </span>
+
+                        </div>
+
+
+                        <!-- Availability -->
+                        <div class="form-check mb-4">
+
+                            <input asp-for="IsAvailable" class="form-check-input" />
+
+                            <label asp-for="IsAvailable" class="form-check-label">
+                                Available
+                            </label>
+
+                        </div>
+
+
+                        <!-- Buttons -->
+                        <div class="d-flex gap-2">
+
+                            <button type="submit" class="btn btn-primary">
+                                Add @currentType
+                            </button>
+
+
+                            <a asp-action="Index" asp-route-type="@currentType" class="btn btn-secondary">
+                                Cancel
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}

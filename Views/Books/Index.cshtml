@@ -1,0 +1,467 @@
+@model LibraryManagement.Models.BookListViewModel
+
+@{
+    ViewData["Title"] = "Books";
+}
+
+<div class="container mt-4">
+
+    <!-- =====================================================
+         PAGE HEADER
+         ===================================================== -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="mb-1">Book Management</h2>
+
+            <p class="text-muted mb-0">
+                Manage all books available in the library.
+            </p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary">
+            Add New Book
+        </a>
+
+    </div>
+
+
+    <!-- =====================================================
+         SUCCESS MESSAGE
+         ===================================================== -->
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+
+            @TempData["SuccessMessage"]
+
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+            </button>
+
+        </div>
+    }
+
+
+    <!-- =====================================================
+         ERROR MESSAGE
+         ===================================================== -->
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+
+            @TempData["ErrorMessage"]
+
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+            </button>
+
+        </div>
+    }
+
+
+    <!-- =====================================================
+         SEARCH
+         ===================================================== -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <form asp-action="Index" method="get" class="row g-2 align-items-center">
+
+                <div class="col-md-8">
+
+                    <input type="text" name="searchQuery" value="@Model.SearchQuery" class="form-control"
+                           placeholder="Search by title, author or ISBN..." autocomplete="off" />
+
+                </div>
+
+                <div class="col-md-auto">
+
+                    <button type="submit" class="btn btn-outline-primary">
+                        Search
+                    </button>
+
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(Model.SearchQuery))
+                {
+                    <div class="col-md-auto">
+
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            Clear
+                        </a>
+
+                    </div>
+                }
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         RESULT INFORMATION
+         ===================================================== -->
+
+    <div class="d-flex justify-content-between align-items-center mb-2">
+
+        <span class="text-muted">
+
+            @if (!string.IsNullOrWhiteSpace(Model.SearchQuery))
+            {
+                <text>
+                    Search results for
+                    "<strong>@Model.SearchQuery</strong>"
+                </text>
+            }
+            else
+            {
+                <text>All Books</text>
+            }
+
+        </span>
+
+        <span class="text-muted">
+            Total Books: @Model.TotalItems
+        </span>
+
+    </div>
+
+
+    <!-- =====================================================
+         BOOKS TABLE
+         ===================================================== -->
+
+    <div class="table-responsive">
+
+        <table class="table table-striped table-hover align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>ISBN</th>
+                    <th>Published Date</th>
+                    <th>Availability</th>
+
+                    <th style="min-width: 270px;">
+                        Actions
+                    </th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @if (Model.Books != null && Model.Books.Any())
+                {
+                    @foreach (var book in Model.Books)
+                    {
+                        /*
+                         * Defensive check.
+                         *
+                         * Normally EF Core should never return a null Book
+                         * here, but this prevents Razor from crashing if the
+                         * collection contains an unexpected null entry.
+                         */
+
+                        if (book == null)
+                        {
+                            continue;
+                        }
+
+                        /*
+                         * Find the currently active borrow record.
+                         *
+                         * BorrowRecords can itself be null, so use
+                         * the null-conditional operator.
+                         */
+
+                        var activeBorrowRecord =
+                            book.BorrowRecords?
+                                .FirstOrDefault(br =>
+                                    br != null &&
+                                    br.ReturnDate == null);
+
+
+                        <tr>
+
+                            <!-- =================================================
+                                 TITLE
+                                 ================================================= -->
+
+                            <td>
+
+                                <strong>
+                                    @(book.Title ?? "Untitled")
+                                </strong>
+
+                            </td>
+
+
+                            <!-- =================================================
+                                 AUTHOR
+                                 ================================================= -->
+
+                            <td>
+
+                                @(book.Author ?? "-")
+
+                            </td>
+
+
+                            <!-- =================================================
+                                 ISBN
+                                 ================================================= -->
+
+                            <td>
+
+                                @(book.ISBN ?? "-")
+
+                            </td>
+
+
+                            <!-- =================================================
+                                 PUBLISHED DATE
+                                 ================================================= -->
+
+                            <td>
+
+                                @book.PublishedDate.ToString("yyyy-MM-dd")
+
+                            </td>
+
+
+                            <!-- =================================================
+                                 AVAILABILITY
+                                 ================================================= -->
+
+                            <td>
+
+                                @if (book.IsAvailable)
+                                {
+                                    <span class="badge bg-success">
+                                        Available
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">
+                                        Borrowed
+                                    </span>
+                                }
+
+                            </td>
+
+
+                            <!-- =================================================
+                                 ACTIONS
+                                 ================================================= -->
+
+                            <td>
+
+                                <div class="d-flex flex-wrap gap-1">
+
+
+                                    <!-- DETAILS -->
+
+                                    <a asp-action="Details" asp-route-id="@book.BookId" class="btn btn-info btn-sm">
+
+                                        Details
+
+                                    </a>
+
+
+                                    <!-- EDIT -->
+
+                                    <a asp-action="Edit" asp-route-id="@book.BookId" class="btn btn-warning btn-sm">
+
+                                        Edit
+
+                                    </a>
+
+
+                                    <!-- DELETE -->
+
+                                    <a asp-action="Delete" asp-route-id="@book.BookId" class="btn btn-danger btn-sm">
+
+                                        Delete
+
+                                    </a>
+
+
+                                    <!-- =================================================
+                                         BORROW
+                                         ================================================= -->
+
+                                    @if (book.IsAvailable)
+                                    {
+                                        <a asp-controller="Borrow" asp-action="Create" asp-route-bookId="@book.BookId"
+                                           class="btn btn-primary btn-sm">
+
+                                            Borrow
+
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        /*
+                                         * The book is marked unavailable.
+                                         *
+                                         * Only render the Return link if an
+                                         * active borrow record actually exists.
+                                         */
+
+                                        if (activeBorrowRecord != null)
+                                        {
+                                            var borrowRecordId =
+                                                activeBorrowRecord.BorrowRecordId;
+
+                                            <a asp-controller="Borrow" asp-action="Return" asp-route-borrowRecordId="@borrowRecordId"
+                                               class="btn btn-success btn-sm">
+
+                                                Return
+
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted small align-self-center"
+                                                  title="The book is marked as borrowed, but no active borrow record exists.">
+
+                                                No active borrow record
+
+                                            </span>
+                                        }
+                                    }
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <!-- =================================================
+                         NO RECORDS
+                         ================================================= -->
+
+                    <tr>
+
+                        <td colspan="6" class="text-center py-5">
+
+                            <h5 class="text-muted">
+                                No books found
+                            </h5>
+
+                            @if (!string.IsNullOrWhiteSpace(Model.SearchQuery))
+                            {
+                                <p class="text-muted mb-3">
+
+                                    No books match
+                                    "<strong>@Model.SearchQuery</strong>".
+
+                                </p>
+
+                                <a asp-action="Index" class="btn btn-outline-primary">
+
+                                    Show All Books
+
+                                </a>
+                            }
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- =====================================================
+         PAGINATION
+         ===================================================== -->
+
+    @if (Model.TotalPages > 1)
+    {
+        <div class="d-flex justify-content-between align-items-center mt-4">
+
+            <!-- PAGE INFORMATION -->
+
+            <div class="text-muted">
+
+                Page @Model.CurrentPage
+                of @Model.TotalPages
+
+            </div>
+
+
+            <nav aria-label="Book pagination">
+
+                <ul class="pagination mb-0">
+
+
+                    <!-- PREVIOUS -->
+
+                    <li class="page-item @(Model.CurrentPage == 1 ? "disabled" : "")">
+
+                        <a class="page-link" asp-action="Index" asp-route-page="@(Model.CurrentPage - 1)"
+                           asp-route-searchQuery="@Model.SearchQuery">
+
+                            Previous
+
+                        </a>
+
+                    </li>
+
+
+                    <!-- PAGE NUMBERS -->
+
+                    @for (int i = 1; i <= Model.TotalPages; i++)
+                    {
+                        <li class="page-item @(Model.CurrentPage == i ? "active" : "")">
+
+                            <a class="page-link" asp-action="Index" asp-route-page="@i"
+                               asp-route-searchQuery="@Model.SearchQuery">
+
+                                @i
+
+                            </a>
+
+                        </li>
+                    }
+
+
+                    <!-- NEXT -->
+
+                    <li class="page-item @(Model.CurrentPage == Model.TotalPages ? "disabled" : "")">
+
+                        <a class="page-link" asp-action="Index" asp-route-page="@(Model.CurrentPage + 1)"
+                           asp-route-searchQuery="@Model.SearchQuery">
+
+                            Next
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+    }
+
+</div>

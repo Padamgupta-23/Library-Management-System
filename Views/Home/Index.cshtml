@@ -1,0 +1,1485 @@
+﻿@model LibraryManagement.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="dashboard-page">
+
+    @* =========================================================
+       NOTIFICATIONS
+       ========================================================= *@
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success dashboard-alert alert-dismissible fade show">
+            <i class="bi bi-check-circle-fill"></i>
+
+            <span>@TempData["SuccessMessage"]</span>
+
+            <button type="button" class="btn-close" data-bs-dismiss="alert">
+            </button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger dashboard-alert alert-dismissible fade show">
+            <i class="bi bi-exclamation-circle-fill"></i>
+
+            <span>@TempData["ErrorMessage"]</span>
+
+            <button type="button" class="btn-close" data-bs-dismiss="alert">
+            </button>
+        </div>
+    }
+
+
+    @* =========================================================
+       HEADER
+       ========================================================= *@
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <div class="dashboard-eyebrow">
+                <i class="bi bi-grid"></i>
+                LIBRARY MANAGEMENT
+            </div>
+
+            <h1>Admin Dashboard</h1>
+
+            <p>
+                Manage books, students, librarians, publications
+                and borrowing activity from one place.
+            </p>
+
+        </div>
+
+
+        <div class="dashboard-header-actions">
+
+            <div class="dashboard-date">
+                <i class="bi bi-calendar3"></i>
+
+                @DateTime.Now.ToString("ddd, MMM dd, yyyy")
+            </div>
+
+
+
+            <a asp-controller="Books" asp-action="Index" class="btn btn-primary">
+                <i class="bi bi-book me-1"></i>
+                Browse Books
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    @* =========================================================
+       PRIMARY STATISTICS
+       ========================================================= *@
+
+    <div class="row g-3 dashboard-stats">
+
+
+        @* TOTAL BOOKS *@
+
+        <div class="col-sm-6 col-xl-3">
+
+            <a asp-controller="Books" asp-action="Index" class="stat-card-link">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">
+                        <i class="bi bi-book"></i>
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span class="stat-label">
+                            Total Books
+                        </span>
+
+                        <strong>
+                            @Model.TotalBooks
+                        </strong>
+
+                        <span class="stat-description">
+                            Books in inventory
+                        </span>
+
+                    </div>
+
+                    <i class="bi bi-chevron-right stat-arrow"></i>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+        @* AVAILABLE BOOKS *@
+
+        <div class="col-sm-6 col-xl-3">
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+                    <i class="bi bi-check2-circle"></i>
+                </div>
+
+                <div class="stat-content">
+
+                    <span class="stat-label">
+                        Available
+                    </span>
+
+                    <strong>
+                        @Model.AvailableBooks
+                    </strong>
+
+                    <span class="stat-description">
+                        Ready to borrow
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        @* BORROWED BOOKS *@
+
+        <div class="col-sm-6 col-xl-3">
+
+            <div class="stat-card">
+
+                <div class="stat-icon orange">
+                    <i class="bi bi-arrow-up-right-circle"></i>
+                </div>
+
+                <div class="stat-content">
+
+                    <span class="stat-label">
+                        Borrowed
+                    </span>
+
+                    <strong>
+                        @Model.BorrowedBooks
+                    </strong>
+
+                    <span class="stat-description">
+                        Currently checked out
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        @* BORROW RECORDS *@
+
+        <div class="col-sm-6 col-xl-3">
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">
+                    <i class="bi bi-clock-history"></i>
+                </div>
+
+                <div class="stat-content">
+
+                    <span class="stat-label">
+                        Borrow Records
+                    </span>
+
+                    <strong>
+                        @Model.TotalBorrowRecords
+                    </strong>
+
+                    <span class="stat-description">
+                        Total borrowing activity
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    @* =========================================================
+       NEW MODULE STATISTICS
+       ========================================================= *@
+
+    <div class="row g-3 dashboard-stats mt-1">
+
+
+        @* STUDENTS *@
+
+        <div class="col-sm-6 col-xl-3">
+
+            <a asp-controller="Student" asp-action="Index" class="stat-card-link">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">
+                        <i class="bi bi-mortarboard"></i>
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span class="stat-label">
+                            Students
+                        </span>
+
+                        <strong>
+                            @Model.TotalStudents
+                        </strong>
+
+                        <span class="stat-description">
+                            Registered students
+                        </span>
+
+                    </div>
+
+                    <i class="bi bi-chevron-right stat-arrow"></i>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+        @* LIBRARIANS *@
+
+        <div class="col-sm-6 col-xl-3">
+
+            <a asp-controller="Librarian" asp-action="Index" class="stat-card-link">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">
+                        <i class="bi bi-person-badge"></i>
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span class="stat-label">
+                            Librarians
+                        </span>
+
+                        <strong>
+                            @Model.TotalLibrarians
+                        </strong>
+
+                        <span class="stat-description">
+                            Library staff
+                        </span>
+
+                    </div>
+
+                    <i class="bi bi-chevron-right stat-arrow"></i>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+        @* NEWSPAPERS *@
+
+        <div class="col-sm-6 col-xl-3">
+
+            <a asp-controller="Publications" asp-action="Index" asp-route-type="Newspaper" class="stat-card-link">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon orange">
+                        <i class="bi bi-newspaper"></i>
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span class="stat-label">
+                            Newspapers
+                        </span>
+
+                        <strong>
+                            @Model.TotalNewspapers
+                        </strong>
+
+                        <span class="stat-description">
+                            Newspaper collection
+                        </span>
+
+                    </div>
+
+                    <i class="bi bi-chevron-right stat-arrow"></i>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+        @* MAGAZINES *@
+
+        <div class="col-sm-6 col-xl-3">
+
+            <a asp-controller="Publications" asp-action="Index" asp-route-type="Magazine" class="stat-card-link">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon purple">
+                        <i class="bi bi-journal-richtext"></i>
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span class="stat-label">
+                            Magazines
+                        </span>
+
+                        <strong>
+                            @Model.TotalMagazines
+                        </strong>
+
+                        <span class="stat-description">
+                            Magazine collection
+                        </span>
+
+                    </div>
+
+                    <i class="bi bi-chevron-right stat-arrow"></i>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    @* =========================================================
+       MAIN CONTENT
+       ========================================================= *@
+
+    <div class="row g-4 dashboard-main-row">
+
+        @* =====================================================
+           BOOK INVENTORY
+           ===================================================== *@
+
+        <div class="col-xl-8">
+
+            <div class="dashboard-panel books-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h2>
+                            Book Inventory
+                        </h2>
+
+                        <p>
+                            Recently added books in your library
+                        </p>
+
+                    </div>
+
+
+                    <a asp-controller="Books" asp-action="Index" class="view-all-link">
+
+                        View all
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+
+                @* =================================================
+                   DASHBOARD BOOK SEARCH
+                   ================================================= *@
+
+                <div class="dashboard-search">
+
+                    <i class="bi bi-search"></i>
+
+                    <input type="text" id="dashboardBookSearch" placeholder="Search by title, author or ISBN..."
+                           autocomplete="off" />
+
+                    <span id="searchResultCount"></span>
+
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="table dashboard-table mb-0" id="dashboardBooksTable">
+
+                        <thead>
+
+                            <tr>
+                                <th>Book</th>
+                                <th>ISBN</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            @if (Model.RecentBooks.Any())
+                            {
+                                @foreach (var book in Model.RecentBooks)
+                                {
+                                    <tr class="book-row" data-search="@($"{book.Title} {book.Author} {book.ISBN}".ToLower())">
+
+                                        <td>
+
+                                            <div class="book-cell">
+
+                                                <div class="book-avatar">
+                                                    <i class="bi bi-book"></i>
+                                                </div>
+
+
+                                                <div class="book-information">
+
+                                                    <strong>
+                                                        @book.Title
+                                                    </strong>
+
+                                                    <span>
+                                                        @book.Author
+                                                    </span>
+
+                                                </div>
+
+                                            </div>
+
+                                        </td>
+
+
+                                        <td>
+
+                                            <span class="isbn-text">
+                                                @book.ISBN
+                                            </span>
+
+                                        </td>
+
+
+                                        <td>
+
+                                            @if (book.IsAvailable)
+                                            {
+                                                <span class="status-badge available">
+
+                                                    <span class="status-dot"></span>
+
+                                                    Available
+
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="status-badge borrowed">
+
+                                                    <span class="status-dot"></span>
+
+                                                    Borrowed
+
+                                                </span>
+                                            }
+
+                                        </td>
+
+
+                                        <td>
+
+                                            <div class="book-actions">
+
+
+                                                @* BORROW / RETURN *@
+
+                                                @if (book.IsAvailable)
+                                                {
+                                                    <a asp-controller="Borrow" asp-action="Create" asp-route-bookId="@book.BookId"
+                                                       class="table-action borrow-action" title="Borrow book">
+
+                                                        <i class="bi bi-box-arrow-up-right"></i>
+
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    var activeRecord =
+                                                        Model.ActiveBorrows
+                                                            .FirstOrDefault(
+                                                                r => r.BookId == book.BookId
+                                                            );
+
+                                                    if (activeRecord != null)
+                                                    {
+                                                        <a asp-controller="Borrow" asp-action="Return"
+                                                           asp-route-borrowRecordId="@activeRecord.BorrowRecordId"
+                                                           class="table-action return-action" title="Return book">
+
+                                                            <i class="bi bi-box-arrow-in-down-left"></i>
+
+                                                        </a>
+                                                    }
+                                                }
+
+
+                                                @* EDIT *@
+
+                                                <a asp-controller="Books" asp-action="Edit" asp-route-id="@book.BookId"
+                                                   class="table-action" title="Edit">
+
+                                                    <i class="bi bi-pencil"></i>
+
+                                                </a>
+
+
+                                                @* DETAILS *@
+
+                                                <a asp-controller="Books" asp-action="Details" asp-route-id="@book.BookId"
+                                                   class="table-action" title="View details">
+
+                                                    <i class="bi bi-eye"></i>
+
+                                                </a>
+
+                                            </div>
+
+                                        </td>
+
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+
+                                    <td colspan="4">
+
+                                        <div class="table-empty-state">
+
+                                            <i class="bi bi-journal-x"></i>
+
+                                            <strong>
+                                                No books yet
+                                            </strong>
+
+                                            <span>
+                                                Add your first book to start
+                                                building your library.
+                                            </span>
+
+                                            <a asp-controller="Books" asp-action="Create" class="btn btn-primary btn-sm">
+
+                                                Add Book
+
+                                            </a>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                @* SEARCH EMPTY STATE *@
+
+                <div id="noSearchResults" class="search-empty-state d-none">
+
+                    <i class="bi bi-search"></i>
+
+                    <strong>
+                        No matching books
+                    </strong>
+
+                    <span>
+                        Try searching with another title,
+                        author or ISBN.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        @* =====================================================
+           RIGHT COLUMN
+           ===================================================== *@
+
+        <div class="col-xl-4">
+
+
+            @* =================================================
+               INVENTORY HEALTH
+               ================================================= *@
+
+            <div class="dashboard-panel inventory-health">
+
+                <div class="panel-header compact">
+
+                    <div>
+
+                        <h2>
+                            Inventory Health
+                        </h2>
+
+                        <p>
+                            Current book availability
+                        </p>
+
+                    </div>
+
+
+                    <div class="health-icon">
+                        <i class="bi bi-activity"></i>
+                    </div>
+
+                </div>
+
+
+                <div class="health-content">
+
+                    <div class="health-number">
+
+                        <strong>
+                            @Model.AvailabilityPercentage%
+                        </strong>
+
+                        <span>
+                            available
+                        </span>
+
+                    </div>
+
+
+                    <div class="inventory-progress">
+
+                        <div class="inventory-progress-value" style="width: @Model.AvailabilityPercentage%">
+                        </div>
+
+                    </div>
+
+
+                    <div class="health-stats">
+
+                        <div>
+
+                            <span class="health-dot available-dot"></span>
+
+                            <span>
+                                Available
+                            </span>
+
+                            <strong>
+                                @Model.AvailableBooks
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span class="health-dot borrowed-dot"></span>
+
+                            <span>
+                                Borrowed
+                            </span>
+
+                            <strong>
+                                @Model.BorrowedBooks
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            @* =================================================
+               QUICK ACTIONS
+               ================================================= *@
+
+            <div class="dashboard-panel quick-panel">
+
+                <div class="panel-header compact">
+
+                    <div>
+
+                        <h2>
+                            Quick Actions
+                        </h2>
+
+                        <p>
+                            Common management tasks
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="quick-action-list">
+
+
+                    @* ADD BOOK *@
+
+                    <a asp-controller="Books" asp-action="Create" class="quick-action-item">
+
+                        <span class="quick-icon blue">
+                            <i class="bi bi-plus-lg"></i>
+                        </span>
+
+                        <span class="quick-text">
+
+                            <strong>
+                                Add Book
+                            </strong>
+
+                            <small>
+                                Add to library inventory
+                            </small>
+
+                        </span>
+
+                        <i class="bi bi-chevron-right"></i>
+
+                    </a>
+
+
+                    @* MANAGE BOOKS *@
+
+                    <a asp-controller="Books" asp-action="Index" class="quick-action-item">
+
+                        <span class="quick-icon purple">
+                            <i class="bi bi-bookshelf"></i>
+                        </span>
+
+                        <span class="quick-text">
+
+                            <strong>
+                                Manage Books
+                            </strong>
+
+                            <small>
+                                Search, edit or delete books
+                            </small>
+
+                        </span>
+
+                        <i class="bi bi-chevron-right"></i>
+
+                    </a>
+
+
+                    @* ADD STUDENT *@
+
+                    <a asp-controller="Student" asp-action="Create" class="quick-action-item">
+
+                        <span class="quick-icon green">
+                            <i class="bi bi-person-plus"></i>
+                        </span>
+
+                        <span class="quick-text">
+
+                            <strong>
+                                Add Student
+                            </strong>
+
+                            <small>
+                                Register a library student
+                            </small>
+
+                        </span>
+
+                        <i class="bi bi-chevron-right"></i>
+
+                    </a>
+
+
+                    @* ADD LIBRARIAN *@
+
+                    <a asp-controller="Librarian" asp-action="Create" class="quick-action-item">
+
+                        <span class="quick-icon orange">
+                            <i class="bi bi-person-badge"></i>
+                        </span>
+
+                        <span class="quick-text">
+
+                            <strong>
+                                Add Librarian
+                            </strong>
+
+                            <small>
+                                Register library staff
+                            </small>
+
+                        </span>
+
+                        <i class="bi bi-chevron-right"></i>
+
+                    </a>
+
+
+                    @* ADD NEWSPAPER *@
+
+                    <a asp-controller="Publications" asp-action="Create" asp-route-type="Newspaper"
+                       class="quick-action-item">
+
+                        <span class="quick-icon blue">
+                            <i class="bi bi-newspaper"></i>
+                        </span>
+
+                        <span class="quick-text">
+
+                            <strong>
+                                Add Newspaper
+                            </strong>
+
+                            <small>
+                                Add newspaper publication
+                            </small>
+
+                        </span>
+
+                        <i class="bi bi-chevron-right"></i>
+
+                    </a>
+
+
+                    @* ADD MAGAZINE *@
+
+                    <a asp-controller="Publications" asp-action="Create" asp-route-type="Magazine"
+                       class="quick-action-item">
+
+                        <span class="quick-icon purple">
+                            <i class="bi bi-journal-richtext"></i>
+                        </span>
+
+                        <span class="quick-text">
+
+                            <strong>
+                                Add Magazine
+                            </strong>
+
+                            <small>
+                                Add magazine publication
+                            </small>
+
+                        </span>
+
+                        <i class="bi bi-chevron-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    @* =========================================================
+       MANAGEMENT MODULES
+       ========================================================= *@
+
+    <div class="dashboard-panel mt-4">
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2>
+                    Management Modules
+                </h2>
+
+                <p>
+                    Access all library management sections
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="row g-3">
+
+
+            @* BOOKS *@
+
+            <div class="col-md-6 col-xl-3">
+
+                <a asp-controller="Books" asp-action="Index" class="quick-action-item h-100">
+
+                    <span class="quick-icon blue">
+                        <i class="bi bi-book"></i>
+                    </span>
+
+                    <span class="quick-text">
+
+                        <strong>
+                            Books
+                        </strong>
+
+                        <small>
+                            Search and manage books
+                        </small>
+
+                    </span>
+
+                    <i class="bi bi-chevron-right"></i>
+
+                </a>
+
+            </div>
+
+
+            @* STUDENTS *@
+
+            <div class="col-md-6 col-xl-3">
+
+                <a asp-controller="Student" asp-action="Index" class="quick-action-item h-100">
+
+                    <span class="quick-icon green">
+                        <i class="bi bi-mortarboard"></i>
+                    </span>
+
+                    <span class="quick-text">
+
+                        <strong>
+                            Students
+                        </strong>
+
+                        <small>
+                            Manage student records
+                        </small>
+
+                    </span>
+
+                    <i class="bi bi-chevron-right"></i>
+
+                </a>
+
+            </div>
+
+
+            @* LIBRARIANS *@
+
+            <div class="col-md-6 col-xl-3">
+
+                <a asp-controller="Librarian" asp-action="Index" class="quick-action-item h-100">
+
+                    <span class="quick-icon orange">
+                        <i class="bi bi-person-badge"></i>
+                    </span>
+
+                    <span class="quick-text">
+
+                        <strong>
+                            Librarians
+                        </strong>
+
+                        <small>
+                            Manage library staff
+                        </small>
+
+                    </span>
+
+                    <i class="bi bi-chevron-right"></i>
+
+                </a>
+
+            </div>
+
+
+            @* NEWSPAPERS *@
+
+            <div class="col-md-6 col-xl-3">
+
+                <a asp-controller="Publications" asp-action="Index" asp-route-type="Newspaper"
+                   class="quick-action-item h-100">
+
+                    <span class="quick-icon blue">
+                        <i class="bi bi-newspaper"></i>
+                    </span>
+
+                    <span class="quick-text">
+
+                        <strong>
+                            Newspapers
+                        </strong>
+
+                        <small>
+                            Manage newspaper records
+                        </small>
+
+                    </span>
+
+                    <i class="bi bi-chevron-right"></i>
+
+                </a>
+
+            </div>
+
+
+            @* MAGAZINES *@
+
+            <div class="col-md-6 col-xl-3">
+
+                <a asp-controller="Publications" asp-action="Index" asp-route-type="Magazine"
+                   class="quick-action-item h-100">
+
+                    <span class="quick-icon purple">
+                        <i class="bi bi-journal-richtext"></i>
+                    </span>
+
+                    <span class="quick-text">
+
+                        <strong>
+                            Magazines
+                        </strong>
+
+                        <small>
+                            Manage magazine records
+                        </small>
+
+                    </span>
+
+                    <i class="bi bi-chevron-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    @* =========================================================
+       BOTTOM ROW
+       ========================================================= *@
+
+    <div class="row g-4 mt-1">
+
+
+        @* =====================================================
+           ACTIVE BORROWING
+           ===================================================== *@
+
+        <div class="col-lg-6">
+
+            <div class="dashboard-panel h-100">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h2>
+                            Active Borrows
+                        </h2>
+
+                        <p>
+                            Books currently checked out
+                        </p>
+
+                    </div>
+
+
+                    @if (Model.ActiveBorrows.Any())
+                    {
+                        <span class="panel-count">
+                            @Model.ActiveBorrows.Count active
+                        </span>
+                    }
+
+                </div>
+
+
+                @if (Model.ActiveBorrows.Any())
+                {
+                    <div class="borrow-list">
+
+                        @foreach (var record in Model.ActiveBorrows)
+                        {
+                            <div class="borrow-item">
+
+                                <div class="borrow-book-icon">
+                                    <i class="bi bi-book"></i>
+                                </div>
+
+
+                                <div class="borrow-details">
+
+                                    <strong>
+                                        @record.Book?.Title
+                                    </strong>
+
+
+                                    <span>
+
+                                        <i class="bi bi-person"></i>
+
+                                        @record.BorrowerName
+
+                                    </span>
+
+
+                                    <small>
+
+                                        Borrowed
+
+                                        @record.BorrowDate
+                                        .ToLocalTime()
+                                        .ToString("MMM dd, yyyy")
+
+                                    </small>
+
+                                </div>
+
+
+                                <a asp-controller="Borrow" asp-action="Return" asp-route-borrowRecordId="@record.BorrowRecordId"
+                                   class="btn btn-sm btn-outline-success">
+
+                                    <i class="bi bi-arrow-return-left"></i>
+
+                                    Return
+
+                                </a>
+
+                            </div>
+                        }
+
+                    </div>
+                }
+                else
+                {
+                    <div class="dashboard-empty">
+
+                        <div class="empty-icon success">
+                            <i class="bi bi-check2"></i>
+                        </div>
+
+                        <strong>
+                            No active borrows
+                        </strong>
+
+                        <span>
+                            All books are currently in the library.
+                        </span>
+
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+
+        @* =====================================================
+           RECENT ACTIVITY
+           ===================================================== *@
+
+        <div class="col-lg-6">
+
+            <div class="dashboard-panel h-100">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h2>
+                            Recent Activity
+                        </h2>
+
+                        <p>
+                            Latest borrowing activity
+                        </p>
+
+                    </div>
+
+                    <i class="bi bi-clock-history panel-header-icon"></i>
+
+                </div>
+
+
+                @if (Model.RecentActivity.Any())
+                {
+                    <div class="activity-list">
+
+                        @foreach (var record in Model.RecentActivity)
+                        {
+                            bool returned =
+                                record.ReturnDate != null;
+
+
+                            <div class="activity-item">
+
+
+                                <div class="activity-icon @(returned ? "returned" : "borrowed")">
+
+                                    @if (returned)
+                                    {
+                                        <i class="bi bi-arrow-return-left"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="bi bi-box-arrow-up-right"></i>
+                                    }
+
+                                </div>
+
+
+                                <div class="activity-information">
+
+                                    <div>
+
+                                        <strong>
+                                            @record.BorrowerName
+                                        </strong>
+
+
+                                        @if (returned)
+                                        {
+                                            <span>
+                                                returned
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span>
+                                                borrowed
+                                            </span>
+                                        }
+
+
+                                        <strong>
+                                            @record.Book?.Title
+                                        </strong>
+
+                                    </div>
+
+
+                                    <small>
+
+                                        @{
+                                            var activityDate =
+                                                record.ReturnDate
+                                                ?? record.BorrowDate;
+                                        }
+
+                                        @activityDate
+                                        .ToLocalTime()
+                                        .ToString("MMM dd, yyyy • hh:mm tt")
+
+                                    </small>
+
+                                </div>
+
+                            </div>
+                        }
+
+                    </div>
+                }
+                else
+                {
+                    <div class="dashboard-empty">
+
+                        <div class="empty-icon">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+
+                        <strong>
+                            No activity yet
+                        </strong>
+
+                        <span>
+                            Borrowing activity will appear here.
+                        </span>
+
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts
+{
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const searchInput =
+                    document.getElementById(
+                        "dashboardBookSearch"
+                    );
+
+                const rows =
+                    document.querySelectorAll(
+                        ".book-row"
+                    );
+
+                const noResults =
+                    document.getElementById(
+                        "noSearchResults"
+                    );
+
+                const table =
+                    document.getElementById(
+                        "dashboardBooksTable"
+                    );
+
+                const resultCount =
+                    document.getElementById(
+                        "searchResultCount"
+                    );
+
+
+                if (!searchInput) {
+                    return;
+                }
+
+
+                searchInput.addEventListener(
+                    "input",
+                    function () {
+
+                        const searchTerm =
+                            this.value
+                                .toLowerCase()
+                                .trim();
+
+
+                        let visibleCount = 0;
+
+
+                        rows.forEach(
+                            function (row) {
+
+                                const searchableText =
+                                    row.dataset.search || "";
+
+
+                                const matches =
+                                    searchableText.includes(
+                                        searchTerm
+                                    );
+
+
+                                row.style.display =
+                                    matches
+                                        ? ""
+                                        : "none";
+
+
+                                if (matches) {
+                                    visibleCount++;
+                                }
+
+                            }
+                        );
+
+
+                        if (searchTerm.length > 0) {
+
+                            resultCount.textContent =
+                                visibleCount +
+                                (
+                                    visibleCount === 1
+                                        ? " result"
+                                        : " results"
+                                );
+
+                        }
+                        else {
+
+                            resultCount.textContent = "";
+
+                        }
+
+
+                        if (
+                            rows.length > 0 &&
+                            visibleCount === 0
+                        ) {
+
+                            table.classList.add(
+                                "d-none"
+                            );
+
+                            noResults.classList.remove(
+                                "d-none"
+                            );
+
+                        }
+                        else {
+
+                            table.classList.remove(
+                                "d-none"
+                            );
+
+                            noResults.classList.add(
+                                "d-none"
+                            );
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+    </script>
+}

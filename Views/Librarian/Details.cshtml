@@ -1,0 +1,75 @@
+@model LibraryManagement.Models.Librarian
+
+@{
+    ViewData["Title"] = "Librarian Details";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">
+                        Librarian Details
+                    </h4>
+                </div>
+
+                <div class="card-body">
+
+                    <dl class="row">
+
+                        <dt class="col-sm-4">
+                            Librarian ID
+                        </dt>
+
+                        <dd class="col-sm-8">
+                            @Model.LibrarianId
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Name
+                        </dt>
+
+                        <dd class="col-sm-8">
+                            @Model.Name
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Age
+                        </dt>
+
+                        <dd class="col-sm-8">
+                            @Model.Age
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Phone
+                        </dt>
+
+                        <dd class="col-sm-8">
+                            @Model.Phone
+                        </dd>
+
+                    </dl>
+
+                </div>
+
+                <div class="card-footer">
+
+                    <a asp-action="Edit" asp-route-id="@Model.LibrarianId" class="btn btn-warning">
+                        Edit
+                    </a>
+
+                    <a asp-action="Index" class="btn btn-secondary">
+                        Back to Librarians
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>

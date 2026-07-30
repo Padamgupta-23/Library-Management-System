@@ -1,0 +1,79 @@
+@model ProductAdmin.Models.Product
+
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<div class="container mt-4">
+
+    <h1>Product Details</h1>
+
+    <div class="card mt-3">
+
+        <div class="card-body">
+
+            <img src="@Model.ImagePath" alt="@Model.ProductName" width="200" class="mb-3" />
+
+            <table class="table">
+
+                <tr>
+                    <th>Product Name</th>
+                    <td>@Model.ProductName</td>
+                </tr>
+
+                <tr>
+                    <th>Category</th>
+                    <td>@Model.ProductCategory</td>
+                </tr>
+
+                <tr>
+                    <th>Freshness</th>
+                    <td>@Model.ProductFreshness</td>
+                </tr>
+
+                <tr>
+                    <th>Description</th>
+                    <td>@Model.AdditionalDescription</td>
+                </tr>
+
+                <tr>
+                    <th>Product Price</th>
+                    <td>@Model.ProductPrice</td>
+                </tr>
+
+                <tr>
+                    <th>MRP</th>
+                    <td>@Model.MRP</td>
+                </tr>
+
+                <tr>
+                    <th>Comments</th>
+                    <td>@Model.Comments</td>
+                </tr>
+
+                <tr>
+                    <th>Manager Email</th>
+                    <td>@Model.ManagerEmail</td>
+                </tr>
+
+                <tr>
+                    <th>Manager Phone</th>
+                    <td>@Model.ManagerPhoneNumber</td>
+                </tr>
+
+            </table>
+
+
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                Edit
+            </a>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Back
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
